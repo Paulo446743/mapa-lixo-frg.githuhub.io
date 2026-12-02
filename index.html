@@ -1,85 +1,106 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raio-X Limpeza Urbana FRG | ODS 11</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f4f4; color: #333; }
-       .header { background: #1b5e20; color: white; padding: 20px 15px; text-align: center; }
-       .header h1 { font-size: 1.4rem; margin-bottom: 5px; }
-       .ods-badge { background: #ff9800; color: #000; display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-top: 8px; }
-       .form-container { padding: 20px 15px; max-width: 600px; margin: 0 auto; background: white; margin-top: 20px; border-radius: 8px; }
-       .form-container h2 { color: #1b5e20; margin-bottom: 15px; font-size: 1.2rem; }
-       .form-group { margin-bottom: 18px; }
-        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
-        input, textarea, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; }
-        input:focus, textarea:focus, select:focus { border-color: #1b5e20; outline: none; }
-       .btn-enviar { background: #d32f2f; color: white; padding: 14px 20px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-size: 17px; font-weight: bold; }
-       .footer { text-align: center; padding: 20px 15px; font-size: 0.75rem; color: #666; }
-       .contexto { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 12px 15px; margin: 15px; font-size: 0.9rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raio-X Limpeza Urbana - FRG + RMC | ODS 11</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:20px}
+.container{max-width:600px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+h1{color:#1a7a3a;text-align:center;font-size:22px}
+p{text-align:center;color:#555}
+label{font-weight:bold;display:block;margin-top:15px}
+select,input,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;background:#1a7a3a;color:#fff;border:none;padding:15px;margin-top:20px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+#msg{text-align:center;font-weight:bold;margin-top:15px}
+.badge{background:#e8f5e9;padding:10px;border-radius:8px;text-align:center;font-size:13px;margin-bottom:15px}
+.resultados{background:#f9f9f9;padding:15px;border-radius:8px;margin-top:20px;font-size:14px}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1>Raio-X da Limpeza Urbana</h1>
-        <p>Pesquisa de Satisfação - Fazenda Rio Grande</p>
-        <div class="ods-badge">ODS 11 - Cidades Sustentáveis | Meta 11.6</div>
-    </div>
+<div class="container">
+<h1>🗑️ Raio-X Limpeza Urbana</h1>
+<p><b>Fazenda Rio Grande + Região Metropolitana de Curitiba</b><br>Projeto Anhanguera | ODS 11 - Cidades Sustentáveis</p>
+<div class="badge">⚠️ O lixo da RMC é tratado em Fazenda Rio Grande.<br>Sua opinião ajuda a melhorar toda a região!</div>
 
-    <div class="contexto">
-        <strong>Objetivo:</strong> Coletar a opinião dos moradores sobre limpeza urbana para cruzar com dados de gastos públicos do Portal da Transparência. É um projeto acadêmico da Anhanguera.
-    </div>
+<form id="formLixo">
+<label>1. Em qual cidade você mora?</label>
+<select name="cidade" required>
+<option value="">Selecione...</option>
+<option>Fazenda Rio Grande</option><option>Curitiba</option><option>Araucária</option>
+<option>São José dos Pinhais</option><option>Pinhais</option><option>Colombo</option>
+<option>Almirante Tamandaré</option><option>Campo Largo</option><option>Mandirituba</option>
+<option>Quitandinha</option><option>Outra cidade da RMC</option>
+</select>
 
-    <div class="form-container">
-        <h2>Sua opinião em 1 minuto</h2>
-        <form id="formLimpeza" action="https://formspree.io/f/SEU_CODIGO_AQUI" method="POST">
-            <div class="form-group">
-                <label>1. Seu bairro em Fazenda Rio Grande</label>
-                <input type="text" name="bairro" placeholder="Ex: Eucaliptos, Santa Terezinha" required>
-            </div>
+<label>2. Qual seu bairro?</label>
+<input type="text" name="bairro" placeholder="Ex: Eucaliptos, Centro, Gralha Azul..." required>
 
-            <div class="form-group">
-                <label>2. Como avalia a coleta de lixo na sua rua?</label>
-                <select name="avaliacao_coleta" required>
-                    <option value="">Selecione</option>
-                    <option value="Otima">Ótima - Passa certinho</option>
-                    <option value="Boa">Boa - Falha 1x no mês</option>
-                    <option value="Regular">Regular - Falha 2-3x no mês</option>
-                    <option value="Ruim">Ruim - Falha toda semana</option>
-                    <option value="Pessima">Péssima - Não passa</option>
-                </select>
-            </div>
+<label>3. Como você avalia a coleta de lixo na sua rua?</label>
+<select name="avaliacao" required>
+<option value="">Selecione...</option>
+<option>Ótima</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+</select>
 
-            <div class="form-group">
-                <label>3. Tem pontos de descarte irregular perto de você?</label>
-                <select name="descarte_irregular" required>
-                    <option value="">Selecione</option>
-                    <option value="Nao">Não tem</option>
-                    <option value="Sim_poucos">Sim, mas poucos</option>
-                    <option value="Sim_muitos">Sim, vários pontos</option>
-                </select>
-            </div>
+<label>4. Você sabia que grande parte do lixo da RMC é tratado em Fazenda Rio Grande?</label>
+<select name="sabia" required><option value="">Selecione...</option><option>Sim, sabia</option><option>Não, não sabia</option></select>
 
-            <div class="form-group">
-                <label>4. Comentário livre sobre limpeza no seu bairro</label>
-                <textarea name="comentario" rows="3" placeholder="O que poderia melhorar?"></textarea>
-            </div>
+<label>5. Tem ponto de descarte irregular perto de você?</label>
+<select name="descarte" required><option value="">Selecione...</option><option>Sim</option><option>Não</option></select>
 
-            <button type="submit" class="btn-enviar">Enviar Resposta</button>
-        </form>
-    </div>
+<label>6. Comentário livre:</label>
+<textarea name="comentario" rows="3" placeholder="Ex: Tem entulho acumulado na rua..."></textarea>
 
-    <div class="footer">
-        Dados para fins acadêmicos - Projeto de Extensão Anhanguera 2027<br>
-        Os resultados serão comparados com dados do Portal da Transparência de FRG
-    </div>
+<button type="submit">ENVIAR RESPOSTA ✅</button>
+<div id="msg"></div>
+</form>
 
-    <script>
-        document.getElementById('formLimpeza').addEventListener('submit', function() {
-            alert('Resposta enviada! Obrigado por ajudar a melhorar Fazenda Rio Grande.');
-        });
-    </script>
+<div class="resultados">
+<b>📊 Resultados até agora (neste aparelho):</b>
+<div id="contador">Nenhuma resposta ainda.</div>
+<button onclick="exportar()" style="background:#111">📥 BAIXAR RESPOSTAS EM EXCEL</button>
+</div>
+
+<p style="font-size:12px">Pesquisa anônima | 1 minuto | Aluno: Paulo Lachovicz - Anhanguera</p>
+</div>
+
+<script>
+const SCRIPT_URL = "COLE_AQUI_SEU_LINK_DO_GOOGLE_APPS_SCRIPT";
+const form = document.getElementById('formLixo');
+const msg = document.getElementById('msg');
+
+function atualizarContador(){
+  const dados = JSON.parse(localStorage.getItem('respostas_lixo') || '[]');
+  document.getElementById('contador').innerHTML = dados.length + ' respostas salvas.<br>' + dados.map(d=> '• ' + d.cidade + ' - ' + d.bairro + ' - ' + d.avaliacao).join('<br>');
+}
+atualizarContador();
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  msg.style.color = 'orange'; msg.textContent = "Enviando... aguarde...";
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  data.data = new Date().toLocaleString('pt-BR');
+  // 1. Salva local (não perde nunca)
+  let lista = JSON.parse(localStorage.getItem('respostas_lixo') || '[]');
+  lista.push(data);
+  localStorage.setItem('respostas_lixo', JSON.stringify(lista));
+  // 2. Tenta salvar no Google Sheets
+  try{
+    await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+  }catch(err){}
+  msg.style.color = 'green'; msg.textContent = "✅ Obrigado! Sua resposta foi salva com sucesso!";
+  e.target.reset(); atualizarContador();
+});
+
+function exportar(){
+  const dados = JSON.parse(localStorage.getItem('respostas_lixo') || '[]');
+  if(!dados.length){ alert('Ainda não tem respostas'); return; }
+  let csv = "Data,Cidade,Bairro,Avaliacao,Sabia,Descarte,Comentario\n";
+  dados.forEach(d=>{ csv += `"${d.data}","${d.cidade}","${d.bairro}","${d.avaliacao}","${d.sabia}","${d.descarte}","${d.comentario||''}"\n`; });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'respostas-mapa-lixo.csv'; a.click();
+}
+</script>
 </body>
 </html>
